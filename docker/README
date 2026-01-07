@@ -1,0 +1,10 @@
+# Para subir o serviço localmente
+cd docker/
+docker compose up --build -d
+
+# Para validar os endpoints
+curl http://localhost:8080/health
+curl http://localhost:8080/info
+
+# Para validar que não é root
+docker exec regdrive-docker-app id

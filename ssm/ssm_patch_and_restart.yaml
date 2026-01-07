@@ -1,0 +1,40 @@
+schemaVersion: '2.2'
+description: "Regdrive - Patch OS and restart service (simulado)"
+parameters:
+  ServiceName:
+    type: String
+    default: "regdrive-api"
+    description: "Nome do servico (systemd) a reiniciar"
+  RebootIfNeeded:
+    type: String
+    default: "false"
+    allowedValues:
+      - "true"
+      - "false"
+mainSteps:
+  - action: aws:runShellScript
+    name: PatchAndRestart
+    inputs:
+      runCommand:
+        - "set -euo pipefail"
+        - "echo '[INFO] Updating packages...'"
+        - "sudo apt-get update -y || sudo yum makecache -y"
+        - "sudo apt-get upgrade -y || sudo yum update -y"
+        - "echo '[INFO] Restarting service: {{ ServiceName }}'"
+        - "sudo systemctl restart {{ ServiceName }}"
+        - "sudo systemctl status {{ ServiceName }} --no-pager -l || true"
+        - "if [ '{{ RebootIfNeeded }}' = 'true' ]; then echo '[INFO] Reboot enabled'; sudo reboot; fi"
+# TODO: no seu entregavel, descreva como voce versionaria/aplicaria este documento, e como faria rollout seguro (janela, canary, tags).
+
+# TAGS: 
+#Pretendo aplicar via 'Targets' usando a tag 'Env: Prod'.
+#Estudei que isso facilita o gerenciamento conforme o parque de máquinas cresce.
+#
+# JANELA: 
+# Recomendo agendar via 'Maintenance Window' para a madrugada.
+# É uma prática que quero consolidar para evitar sustos em horário comercial.
+#
+# CANARY: 
+#Configurei MaxConcurrency (ex: 20%) e Error Threshold (ex: 1).
+#O objetivo é testar em poucas máquinas primeiro (Canary) e parar tudo se der erro.
+#É um conceito de segurança que estou começando a aplicar no dia a dia.

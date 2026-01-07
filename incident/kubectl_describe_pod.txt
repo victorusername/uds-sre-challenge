@@ -1,0 +1,30 @@
+Name:           regdrive-api-6c8c7b6d95-q9m2v
+Namespace:      prod
+Priority:       0
+Node:           ip-10-0-2-143.sa-east-1.compute.internal/10.0.2.143
+Start Time:     Tue, 16 Dec 2025 10:14:51 -0300
+Labels:         app=regdrive-api
+Status:         Running
+Containers:
+  regdrive-api:
+    Image:      123456789012.dkr.ecr.sa-east-1.amazonaws.com/regdrive-api:2.8.1
+    Port:       8080/TCP
+    Limits:
+      cpu:     250m
+      memory:  256Mi
+    Requests:
+      cpu:     100m
+      memory:  128Mi
+    State:          Running
+      Started:      Tue, 16 Dec 2025 10:15:11 -0300
+    Last State:     Terminated
+      Reason:       OOMKilled
+      Exit Code:    137
+      Started:      Tue, 16 Dec 2025 10:09:44 -0300
+      Finished:     Tue, 16 Dec 2025 10:15:04 -0300
+    Restart Count:  3
+Events:
+  Type     Reason     Age                    From               Message
+  ----     ------     ----                   ----               -------
+  Warning  BackOff    3m (x4 over 6m)        kubelet            Back-off restarting failed container
+  Warning  OOMKilled  3m (x2 over 6m)        kubelet            Container regdrive-api was killed due to OOM

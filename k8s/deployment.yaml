@@ -1,0 +1,58 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: regdrive-api
+  namespace: prod
+  labels:
+    app: regdrive-api
+spec:
+  replicas: 2
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 1       # Sobe um pod novo antes de derrubar o antigo
+      maxUnavailable: 0 # Garante que sempre teremos pods rodando no deploy
+  selector:
+    matchLabels:
+      app: regdrive-api
+  template:
+    metadata:
+      labels:
+        app: regdrive-api
+    spec:
+      containers:
+        - name: regdrive-api
+          image: 123456789012.dkr.ecr.sa-east-1.amazonaws.com/regdrive-api:2.8.1
+          ports:
+            - containerPort: 8080
+          env:
+            - name: JAVA_TOOL_OPTIONS
+              # Aumentei o Heap para acompanhar o novo limite de memória
+              value: "-Xms256m -Xmx384m"
+            - name: SPRING_PROFILES_ACTIVE
+              value: "prod"
+          resources:
+            requests:
+              cpu: "150m"
+              memory: "256Mi"
+            limits:
+              cpu: "300m"
+              # Dobramos o limite para evitar o OOMKilled durante picos
+              memory: "512Mi"
+          
+          # Garante que o pod será reiniciado se travar (deadlock)
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8080
+            initialDelaySeconds: 30
+            periodSeconds: 15
+          
+          # Só envia tráfego se o app estiver 100% pronto (conexão com DB ativa)
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8080
+            initialDelaySeconds: 20
+            periodSeconds: 10
+            failureThreshold: 3

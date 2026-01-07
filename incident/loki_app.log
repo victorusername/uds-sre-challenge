@@ -1,0 +1,11 @@
+2025-12-16T13:14:58.112Z INFO  [http-nio-8080-exec-12] c.r.api.RequestLog : GET /v1/documents?owner=acme&page=0&size=20 200 112ms
+2025-12-16T13:15:01.744Z WARN  [http-nio-8080-exec-18] o.h.engine.jdbc.spi.SqlExceptionHelper : SQL Error: 0, SQLState: 08001
+2025-12-16T13:15:01.745Z ERROR [http-nio-8080-exec-18] o.h.engine.jdbc.spi.SqlExceptionHelper : HikariPool-1 - Connection is not available, request timed out after 30000ms.
+2025-12-16T13:15:01.751Z ERROR [http-nio-8080-exec-18] c.r.api.ExceptionHandler : 500 INTERNAL_SERVER_ERROR - Database timeout
+2025-12-16T13:15:04.203Z WARN  [http-nio-8080-exec-05] c.r.api.RequestLog : POST /v1/documents 504 30001ms
+2025-12-16T13:15:05.019Z ERROR [http-nio-8080-exec-07] c.r.api.ExceptionHandler : 500 INTERNAL_SERVER_ERROR - java.lang.OutOfMemoryError: Java heap space
+2025-12-16T13:15:05.033Z INFO  [main] o.s.b.SpringApplication : Application shutdown requested
+2025-12-16T13:15:10.612Z INFO  [main] o.s.b.SpringApplication : Starting RegdriveApiApplication v2.8.1
+2025-12-16T13:15:12.941Z INFO  [main] c.zaxxer.hikari.HikariDataSource : HikariPool-1 - Starting...
+2025-12-16T13:15:13.517Z INFO  [main] c.zaxxer.hikari.HikariDataSource : HikariPool-1 - Start completed.
+2025-12-16T13:16:02.421Z WARN  [http-nio-8080-exec-22] c.r.api.RequestLog : GET /v1/documents/9f8a.../download 502 1203ms

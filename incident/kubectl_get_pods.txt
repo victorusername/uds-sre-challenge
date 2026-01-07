@@ -1,0 +1,5 @@
+NAME                              READY   STATUS    RESTARTS   AGE
+regdrive-api-6c8c7b6d95-q9m2v      1/1     Running   3          18m
+regdrive-api-6c8c7b6d95-kt8s1      1/1     Running   2          18m
+regdrive-api-6c8c7b6d95-f5p7d      0/1     CrashLoopBackOff  5   18m
+regdrive-worker-7f6b9d45b9-vr2k8   1/1     Running   0          3d

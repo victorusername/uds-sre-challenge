@@ -1,0 +1,20 @@
+# Snapshot (simulado) - 16/12/2025 10:16 BRT
+
+API:
+- http_requests_total{status=~"5.."} increased 1200 in 5m
+- latency_p95_ms: 1850
+- pod_restarts_total{app="regdrive-api"}: 10 in 15m
+
+Kubernetes:
+- node_cpu_utilization_avg: 72%
+- node_memory_utilization_avg: 83%
+- pending_pods: 0
+
+RDS PostgreSQL:
+- DatabaseConnections: 390 (max observado 400)
+- FreeableMemory: 220MB
+- ReadLatency: 28ms (baseline 4ms)
+- WriteLatency: 35ms (baseline 5ms)
+
+CloudWatch Alarm (atual):
+- ALARM: RDS-HighConnections (>= 380 for 5m)

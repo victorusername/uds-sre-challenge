@@ -1,0 +1,35 @@
+groups:
+- name: regdrive-api-sre
+  rules:
+  - alert: RegdriveHigh5xxRate
+    expr: |
+      (sum(rate(http_requests_total{status=~"5.."}[5m])) / sum(rate(http_requests_total[5m]))) > 0.01
+    for: 5m
+    labels:
+      severity: page
+      service: regdrive-api
+    annotations:
+      summary: "Taxa de erros 5xx acima do limite"
+      description: "Alta taxa de 5xx detectada na API (acima de 1% nos últimos 5 minutos)."
+
+  - alert: RegdrivePodRestartsHigh
+    expr: |
+      increase(pod_restarts_total{app="regdrive-api"}[10m]) > 3
+    for: 10m
+    labels:
+      severity: ticket
+      service: regdrive-api
+    annotations:
+      summary: "Reinicios de pods acima do esperado"
+      description: "Pods reiniciando frequentemente (mais de 3 vezes em 10m). Possível OOM ou falha de conexão com banco."
+
+  - alert: RDSHighConnections
+    expr: |
+      aws_db_instance_database_connections > 340
+    for: 5m
+    labels:
+      severity: page
+      service: rds-postgres
+    annotations:
+      summary: "Conexoes do banco proximas do limite"
+      description: "RDS com conexoes altas (acima de 85% do limite), risco de timeouts e erros conforme observado no último incidente."
